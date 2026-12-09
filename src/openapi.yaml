@@ -23,6 +23,7 @@ tags:
   - name: Agent Chat
   - name: Audit Logs
   - name: Groups
+  - name: Shared Artifacts
   - name: Roles
   - name: Characters
   - name: Chat
@@ -414,8 +415,51 @@ paths:
           description: Invalid request
         '401':
           description: Unauthorized (invalid or missing API key)
+        '403':
+          description: The API user has no access to the agent or its model, or the chat instance can't chat. The body has a `userMessage`, an `error` text that may come with a `code`, or a `message` when the chat instance is suspended
         '404':
-          description: Agent not found
+          description: Agent not found (`agent_not_found`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
+        '422':
+          description: The agent's configuration can't run, or the model provider rejected the request (`model_not_found`, `plugin_disabled`, `plugin_not_found`, `unsupported_plugin_model`, `mcp_connector_error`, `mcp_token_refresh_error`, `max_execution_reached`, `model_provider_error`, `context_length_exceeded`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
+        '424':
+          description: The model provider refused the chat instance's provider account. The API key is invalid, the account has no billing set up, or it has no access to the model (`model_provider_error`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
+        '429':
+          description: Too many API requests (the body has a `message`), a usage limit was reached, or the model provider is rate limiting the request. A limit checked before the agent runs returns a `userMessage`; one reached while it runs, or the provider's, returns an `AgentChatError` (`reached_limit`, `skills_limit_exceeded`, `model_provider_error`)
+        '500':
+          description: Internal error. An error while the agent runs returns an `AgentChatError` (`internal`, or a code this list doesn't have yet); a failure before it starts returns an `error` text
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/AgentChatError'
+                  - type: object
+                    properties:
+                      error:
+                        type: string
+        '502':
+          description: The model provider, a plugin or an MCP server could not be reached or failed (`model_provider_error`, `client_fetch_error`, `plugin_mcp_connection_error`, `mcp_connector_fetch_error`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
+        '504':
+          description: A plugin or the model provider timed out (`plugin_timeout`, `model_provider_error`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentChatError'
 
       security:
         - ApiKeyAuth: []
@@ -478,6 +522,74 @@ paths:
       security:
         - ApiKeyAuth: []
 
+  /v2/public-users/shared-artifacts:
+    delete:
+      operationId: deletePublicUsersSharedArtifacts
+      tags:
+        - Shared Artifacts
+      summary: Delete the artifacts that anonymous visitors shared in your chat instance
+      description: Frees the public users' shared-artifact storage (50 GB or 20,000 stored shares) when public sharing is full. Oldest first. Their links stop working. Repeat the call while hasMore is true.
+      parameters:
+        - in: query
+          name: olderThanDays
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 3650
+          description: Only delete artifacts shared more than this many days ago. Omit it to delete all of them.
+          example: 30
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deletedShares:
+                    type: integer
+                    example: 1200
+                  hasMore:
+                    type: boolean
+                    description: Whether more matching artifacts remain because the call ran out of time
+                    example: false
+                  remaining:
+                    type: object
+                    properties:
+                      shares:
+                        type: integer
+                        example: 300
+                      bytes:
+                        type: integer
+                        example: 52000000
+        '400':
+          description: Invalid olderThanDays or an unknown query parameter
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '401':
+          description: Missing or invalid API key
+        '403':
+          description: Organization suspended
+        '409':
+          description: Another cleanup of this chat instance is in progress
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    example: lock_busy
+                  message:
+                    type: string
+        '429':
+          description: Too many API requests
   /v2/groups:
     get:
       operationId: getGroups
@@ -991,6 +1103,21 @@ components:
       name: X-API-KEY
 
   schemas:
+    AgentChatError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              description: What went wrong. New codes may be added; the HTTP status says how to handle one you don't know.
+              example: agent_not_found
+            message:
+              type: string
+              description: A readable description of the error
     User:
       type: object
       properties:

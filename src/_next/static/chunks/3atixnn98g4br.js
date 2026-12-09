@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,557627,e=>{"use strict";var i=e.i(268601),t=e.i(369689);e.s(["default",0,function({}){return(0,i.jsx)("div",{className:"h-screen overflow-y-auto",children:(0,i.jsx)(t.f,{inApp:!0})})}])},103047,function(e){e.n(e.i(557627))}]);
