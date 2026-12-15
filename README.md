@@ -1,5 +1,5 @@
 <h2 align="center">
-  <img height="150" alt="Typing Mind - A better UI for ChatGPT" src="https://www.typingmind.com/banner.png" />
+  <img height="150" alt="TypingMind - The private frontend for AI" src="https://www.typingmind.com/banner.png" />
 <br/>
 Static Self-host Version
 </h2>
