@@ -1,11 +1,11 @@
 <h2 align="center">
-  <img height="150" alt="Typing Mind - A better UI for ChatGPT" src="https://www.typingmind.com/banner.png" />
+  <img height="150" alt="TypingMind - The private frontend for AI" src="https://www.typingmind.com/banner.png" />
 <br/>
 Static Self-host Version
 </h2>
 <div align="center">
 
-  Typing Mind is the most advanced Chat UI frontend for AI models like ChatGPT, Claude, Gemini, and open-source models
+  Typing Mind is the private frontend for AI models like ChatGPT, Claude, Gemini, and open-source models
   <br/>
   
   <img alt="Users: 18,000+" src="https://img.shields.io/badge/users-18%2C000%2B-green">
