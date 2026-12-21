@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="translate(24 20) scale(40)" gradientUnits="userSpaceOnUse"><stop stop-color="#bae6fd"/><stop offset=".6" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient>
+    <linearGradient id="l" x1="0" y1="10" x2="0" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#86efac"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
+    <clipPath id="c"><circle cx="32" cy="32" r="25"/></clipPath>
+    <filter id="g" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <g id="s">
+    <circle cx="32" cy="32" r="25" fill="url(#a)"/>
+    <g clip-path="url(#c)" fill="url(#l)">
+      <path d="M10 18c6-4 12-2 14 3s-3 8-1 12 6 6 3 11-9 4-12 0-9-20-4-26Z"/>
+      <path d="M36 10c7 0 14 3 17 9-4 2-8 0-11 3s0 8-4 10-8-3-7-9 1-13 5-13Z"/>
+      <path d="M44 40c4-2 9-1 12 2-2 7-7 11-12 13-3-4-4-12 0-15Z"/>
+    </g>
+    <circle cx="32" cy="32" r="25" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  </g>
+  <use xlink:href="#s" filter="url(#g)"/>
+</svg>

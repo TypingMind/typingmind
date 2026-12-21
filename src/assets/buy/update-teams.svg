@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="a" x1="0" y1="14" x2="0" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#fcd34d"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="26" x2="0" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="36" x2="0" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#fda4af"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="g" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <g id="s">
+    <rect x="22" y="12" width="20" height="44" rx="5" fill="url(#a)"/>
+    <rect x="6" y="26" width="18" height="30" rx="5" fill="url(#b)"/>
+    <rect x="40" y="36" width="18" height="20" rx="5" fill="url(#d)"/>
+    <rect x="22" y="12" width="20" height="12" rx="5" fill="url(#h)"/>
+    <circle cx="32" cy="22" r="4" fill="#fff" fill-opacity=".85"/>
+    <circle cx="15" cy="35" r="3.5" fill="#fff" fill-opacity=".8"/>
+    <circle cx="49" cy="44" r="3.5" fill="#fff" fill-opacity=".8"/>
+  </g>
+  <use xlink:href="#s" filter="url(#g)"/>
+</svg>
