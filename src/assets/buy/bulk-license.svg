@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bk1" x1="10" y1="6" x2="54" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#bbf7d0"/><stop offset="1" stop-color="#99f6e4"/></linearGradient>
+    <linearGradient id="bk2" x1="8" y1="14" x2="52" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
+    <linearGradient id="bk3" x1="6" y1="22" x2="50" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#22c55e"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+    <linearGradient id="bkh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="bkg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <g transform="rotate(-8 32 32)">
+    <rect x="16" y="8" width="38" height="25" rx="6" fill="url(#bk1)"/>
+    <rect x="12" y="16" width="38" height="25" rx="6" fill="url(#bk2)"/>
+    <rect x="8" y="25" width="40" height="27" rx="6.5" fill="url(#bk3)"/>
+    <rect x="8" y="25" width="40" height="12" rx="6.5" fill="url(#bkh)"/>
+    <rect x="8" y="25" width="40" height="27" rx="6.5" fill="#fff" filter="url(#bkg)" opacity=".35"/>
+    <circle cx="18.5" cy="38.5" r="4.2" stroke="#fff" stroke-width="2.4"/>
+    <path d="M22.7 38.5H37M33 38.5v4M37 38.5v3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

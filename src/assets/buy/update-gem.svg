@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="a" x1="6" y1="10" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#a5f3fc"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+    <filter id="g" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <g id="s">
+    <path d="M18 10h28l12 14-26 32L6 24Z" fill="url(#a)"/>
+    <path d="M6 24h52L46 10l-6 14-8-14-8 14-6-14ZM24 24l8 32 8-32" fill="#fff" fill-opacity=".28"/>
+    <path d="M6 24h52M24 24l8 32 8-32M24 24l8-14 8 14" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+  <use xlink:href="#s" filter="url(#g)"/>
+</svg>
