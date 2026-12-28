@@ -1,0 +1,177 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,618584,e=>{"use strict";var t=e.i(975705),a=e.i(101275),r=e.i(357287);let n=(0,a.Z)("useDefaultModelParameters");e.s(["f",0,function(){let[e,a]=n(r.zZ);return{defaultModelParameters:(0,t.useMemo)(()=>({...r.zZ,...e}),[e]),setDefaultModelParameters:a}}])},876266,(e,t,a)=>{"use strict";var r=Object.prototype.hasOwnProperty,n="~";function s(){}function i(e,t,a){this.fn=e,this.context=t,this.once=a||!1}function o(e,t,a,r,s){if("function"!=typeof a)throw TypeError("The listener must be a function");var o=new i(a,r||e,s),l=n?n+t:t;return e._events[l]?e._events[l].fn?e._events[l]=[e._events[l],o]:e._events[l].push(o):(e._events[l]=o,e._eventsCount++),e}function l(e,t){0==--e._eventsCount?e._events=new s:delete e._events[t]}function c(){this._events=new s,this._eventsCount=0}Object.create&&(s.prototype=Object.create(null),new s().__proto__||(n=!1)),c.prototype.eventNames=function(){var e,t,a=[];if(0===this._eventsCount)return a;for(t in e=this._events)r.call(e,t)&&a.push(n?t.slice(1):t);return Object.getOwnPropertySymbols?a.concat(Object.getOwnPropertySymbols(e)):a},c.prototype.listeners=function(e){var t=n?n+e:e,a=this._events[t];if(!a)return[];if(a.fn)return[a.fn];for(var r=0,s=a.length,i=Array(s);r<s;r++)i[r]=a[r].fn;return i},c.prototype.listenerCount=function(e){var t=n?n+e:e,a=this._events[t];return a?a.fn?1:a.length:0},c.prototype.emit=function(e,t,a,r,s,i){var o=n?n+e:e;if(!this._events[o])return!1;var l,c,d=this._events[o],u=arguments.length;if(d.fn){switch(d.once&&this.removeListener(e,d.fn,void 0,!0),u){case 1:return d.fn.call(d.context),!0;case 2:return d.fn.call(d.context,t),!0;case 3:return d.fn.call(d.context,t,a),!0;case 4:return d.fn.call(d.context,t,a,r),!0;case 5:return d.fn.call(d.context,t,a,r,s),!0;case 6:return d.fn.call(d.context,t,a,r,s,i),!0}for(c=1,l=Array(u-1);c<u;c++)l[c-1]=arguments[c];d.fn.apply(d.context,l)}else{var f,p=d.length;for(c=0;c<p;c++)switch(d[c].once&&this.removeListener(e,d[c].fn,void 0,!0),u){case 1:d[c].fn.call(d[c].context);break;case 2:d[c].fn.call(d[c].context,t);break;case 3:d[c].fn.call(d[c].context,t,a);break;case 4:d[c].fn.call(d[c].context,t,a,r);break;default:if(!l)for(f=1,l=Array(u-1);f<u;f++)l[f-1]=arguments[f];d[c].fn.apply(d[c].context,l)}}return!0},c.prototype.on=function(e,t,a){return o(this,e,t,a,!1)},c.prototype.once=function(e,t,a){return o(this,e,t,a,!0)},c.prototype.removeListener=function(e,t,a,r){var s=n?n+e:e;if(!this._events[s])return this;if(!t)return l(this,s),this;var i=this._events[s];if(i.fn)i.fn!==t||r&&!i.once||a&&i.context!==a||l(this,s);else{for(var o=0,c=[],d=i.length;o<d;o++)(i[o].fn!==t||r&&!i[o].once||a&&i[o].context!==a)&&c.push(i[o]);c.length?this._events[s]=1===c.length?c[0]:c:l(this,s)}return this},c.prototype.removeAllListeners=function(e){var t;return e?(t=n?n+e:e,this._events[t]&&l(this,t)):(this._events=new s,this._eventsCount=0),this},c.prototype.off=c.prototype.removeListener,c.prototype.addListener=c.prototype.on,c.prefixed=n,c.EventEmitter=c,t.exports=c},102201,e=>{"use strict";let t=e.i(876266).default;e.s(["f",0,t])},250017,e=>{"use strict";let t,a;var r,n=e.i(975705);let s={data:""},i=/(?:([\u0080-\uFFFF\w-%@]+) *:? *([^{;]+?);|([^;}{]*?) *{)|(}\s*)/g,o=/\/\*[^]*?\*\/|  +/g,l=/\n+/g,c=(e,t)=>{let a="",r="",n="";for(let s in e){let i=e[s];"@"==s[0]?"i"==s[1]?a=s+" "+i+";":r+="f"==s[1]?c(i,s):s+"{"+c(i,"k"==s[1]?"":t)+"}":"object"==typeof i?r+=c(i,t?t.replace(/([^,])+/g,e=>s.replace(/([^,]*:\S+\([^)]*\))|([^,])+/g,t=>/&/.test(t)?t.replace(/&/g,e):e?e+" "+t:t)):s):null!=i&&(s=/^--/.test(s)?s:s.replace(/[A-Z]/g,"-$&").toLowerCase(),n+=c.p?c.p(s,i):s+":"+i+";")}return a+(t&&n?t+"{"+n+"}":n)+r},d={},u=e=>{if("object"==typeof e){let t="";for(let a in e)t+=a+u(e[a]);return t}return e};function f(e){let t,a,r,n=this||{},f=e.call?e(n.p):e;return((e,t,a,r,n)=>{var s;let f=u(e),p=d[f]||(d[f]=(e=>{let t=0,a=11;for(;t<e.length;)a=101*a+e.charCodeAt(t++)>>>0;return"go"+a})(f));if(!d[p]){let t=f!==e?e:(e=>{let t,a,r=[{}];for(;t=i.exec(e.replace(o,""));)t[4]?r.shift():t[3]?(a=t[3].replace(l," ").trim(),r.unshift(r[0][a]=r[0][a]||{})):r[0][t[1]]=t[2].replace(l," ").trim();return r[0]})(e);d[p]=c(n?{["@keyframes "+p]:t}:t,a?"":"."+p)}let y=a&&d.g?d.g:null;return a&&(d.g=d[p]),s=d[p],y?t.data=t.data.replace(y,s):-1===t.data.indexOf(s)&&(t.data=r?s+t.data:t.data+s),p})(f.unshift?f.raw?(t=[].slice.call(arguments,1),a=n.p,f.reduce((e,r,n)=>{let s=t[n];if(s&&s.call){let e=s(a),t=e&&e.props&&e.props.className||/^go/.test(e)&&e;s=t?"."+t:e&&"object"==typeof e?e.props?"":c(e,""):!1===e?"":e}return e+r+(null==s?"":s)},"")):f.reduce((e,t)=>Object.assign(e,t&&t.call?t(n.p):t),{}):f,(r=n.target,"object"==typeof window?((r?r.querySelector("#_goober"):window._goober)||Object.assign((r||document.head).appendChild(document.createElement("style")),{innerHTML:" ",id:"_goober"})).firstChild:r||s),n.g,n.o,n.k)}let p,y,h,m=(f.bind({g:1}),f.bind({k:1}));function g(e,t){let a=this||{};return function(){let r=arguments;function n(s,i){let o=Object.assign({},s),l=o.className||n.className;a.p=Object.assign({theme:y&&y()},o),a.o=/ *go\d+/.test(l),o.className=f.apply(a,r)+(l?" "+l:""),t&&(o.ref=i);let c=e;return e[0]&&(c=o.as||e,delete o.as),h&&c[0]&&h(o),p(c,o)}return t?t(n):n}}var w=(e,t)=>"function"==typeof e?e(t):e,b=(t=0,()=>(++t).toString()),v=()=>{if(void 0===a&&"u">typeof window){let e=matchMedia("(prefers-reduced-motion: reduce)");a=!e||e.matches}return a},D=(e,t)=>{switch(t.type){case 0:return{...e,toasts:[t.toast,...e.toasts].slice(0,20)};case 1:return{...e,toasts:e.toasts.map(e=>e.id===t.toast.id?{...e,...t.toast}:e)};case 2:let{toast:a}=t;return D(e,{type:+!!e.toasts.find(e=>e.id===a.id),toast:a});case 3:let{toastId:r}=t;return{...e,toasts:e.toasts.map(e=>e.id===r||void 0===r?{...e,dismissed:!0,visible:!1}:e)};case 4:return void 0===t.toastId?{...e,toasts:[]}:{...e,toasts:e.toasts.filter(e=>e.id!==t.toastId)};case 5:return{...e,pausedAt:t.time};case 6:let n=t.time-(e.pausedAt||0);return{...e,pausedAt:void 0,toasts:e.toasts.map(e=>({...e,pauseDuration:e.pauseDuration+n}))}}},_=[],x={toasts:[],pausedAt:void 0},k=e=>{x=D(x,e),_.forEach(e=>{e(x)})},I={blank:4e3,error:4e3,success:2e3,loading:1/0,custom:4e3},S=e=>(t,a)=>{let r=((e,t="blank",a)=>({createdAt:Date.now(),visible:!0,dismissed:!1,type:t,ariaProps:{role:"status","aria-live":"polite"},message:e,pauseDuration:0,...a,id:(null==a?void 0:a.id)||b()}))(t,e,a);return k({type:2,toast:r}),r.id},T=(e,t)=>S("blank")(e,t);T.error=S("error"),T.success=S("success"),T.loading=S("loading"),T.custom=S("custom"),T.dismiss=e=>{k({type:3,toastId:e})},T.remove=e=>k({type:4,toastId:e}),T.promise=(e,t,a)=>{let r=T.loading(t.loading,{...a,...null==a?void 0:a.loading});return"function"==typeof e&&(e=e()),e.then(e=>{let n=t.success?w(t.success,e):void 0;return n?T.success(n,{id:r,...a,...null==a?void 0:a.success}):T.dismiss(r),e}).catch(e=>{let n=t.error?w(t.error,e):void 0;n?T.error(n,{id:r,...a,...null==a?void 0:a.error}):T.dismiss(r)}),e};var B=(e,t)=>{k({type:1,toast:{id:e,height:t}})},A=()=>{k({type:5,time:Date.now()})},E=new Map,M=1e3,F=m`
+from {
+  transform: scale(0) rotate(45deg);
+	opacity: 0;
+}
+to {
+ transform: scale(1) rotate(45deg);
+  opacity: 1;
+}`,C=m`
+from {
+  transform: scale(0);
+  opacity: 0;
+}
+to {
+  transform: scale(1);
+  opacity: 1;
+}`,N=m`
+from {
+  transform: scale(0) rotate(90deg);
+	opacity: 0;
+}
+to {
+  transform: scale(1) rotate(90deg);
+	opacity: 1;
+}`,O=g("div")`
+  width: 20px;
+  opacity: 0;
+  height: 20px;
+  border-radius: 10px;
+  background: ${e=>e.primary||"#ff4b4b"};
+  position: relative;
+  transform: rotate(45deg);
+
+  animation: ${F} 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+    forwards;
+  animation-delay: 100ms;
+
+  &:after,
+  &:before {
+    content: '';
+    animation: ${C} 0.15s ease-out forwards;
+    animation-delay: 150ms;
+    position: absolute;
+    border-radius: 3px;
+    opacity: 0;
+    background: ${e=>e.secondary||"#fff"};
+    bottom: 9px;
+    left: 4px;
+    height: 2px;
+    width: 12px;
+  }
+
+  &:before {
+    animation: ${N} 0.15s ease-out forwards;
+    animation-delay: 180ms;
+    transform: rotate(90deg);
+  }
+`,j=m`
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+`,L=g("div")`
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid;
+  border-radius: 100%;
+  border-color: ${e=>e.secondary||"#e0e0e0"};
+  border-right-color: ${e=>e.primary||"#616161"};
+  animation: ${j} 1s linear infinite;
+`,$=m`
+from {
+  transform: scale(0) rotate(45deg);
+	opacity: 0;
+}
+to {
+  transform: scale(1) rotate(45deg);
+	opacity: 1;
+}`,P=m`
+0% {
+	height: 0;
+	width: 0;
+	opacity: 0;
+}
+40% {
+  height: 0;
+	width: 6px;
+	opacity: 1;
+}
+100% {
+  opacity: 1;
+  height: 10px;
+}`,z=g("div")`
+  width: 20px;
+  opacity: 0;
+  height: 20px;
+  border-radius: 10px;
+  background: ${e=>e.primary||"#61d345"};
+  position: relative;
+  transform: rotate(45deg);
+
+  animation: ${$} 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+    forwards;
+  animation-delay: 100ms;
+  &:after {
+    content: '';
+    box-sizing: border-box;
+    animation: ${P} 0.2s ease-out forwards;
+    opacity: 0;
+    animation-delay: 200ms;
+    position: absolute;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    border-color: ${e=>e.secondary||"#fff"};
+    bottom: 6px;
+    left: 6px;
+    height: 10px;
+    width: 6px;
+  }
+`,U=g("div")`
+  position: absolute;
+`,H=g("div")`
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 20px;
+  min-height: 20px;
+`,K=m`
+from {
+  transform: scale(0.6);
+  opacity: 0.4;
+}
+to {
+  transform: scale(1);
+  opacity: 1;
+}`,R=g("div")`
+  position: relative;
+  transform: scale(0.6);
+  opacity: 0.4;
+  min-width: 20px;
+  animation: ${K} 0.3s 0.12s cubic-bezier(0.175, 0.885, 0.32, 1.275)
+    forwards;
+`,q=({toast:e})=>{let{icon:t,type:a,iconTheme:r}=e;return void 0!==t?"string"==typeof t?n.createElement(R,null,t):t:"blank"===a?null:n.createElement(H,null,n.createElement(L,{...r}),"loading"!==a&&n.createElement(U,null,"error"===a?n.createElement(O,{...r}):n.createElement(z,{...r})))},V=g("div")`
+  display: flex;
+  align-items: center;
+  background: #fff;
+  color: #363636;
+  line-height: 1.3;
+  will-change: transform;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1), 0 3px 3px rgba(0, 0, 0, 0.05);
+  max-width: 350px;
+  pointer-events: auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+`,J=g("div")`
+  display: flex;
+  justify-content: center;
+  margin: 4px 10px;
+  color: inherit;
+  flex: 1 1 auto;
+  white-space: pre-line;
+`,Z=n.memo(({toast:e,position:t,style:a,children:r})=>{let s=e.height?((e,t)=>{let a=e.includes("top")?1:-1,[r,n]=v()?["0%{opacity:0;} 100%{opacity:1;}","0%{opacity:1;} 100%{opacity:0;}"]:[`
+0% {transform: translate3d(0,${-200*a}%,0) scale(.6); opacity:.5;}
+100% {transform: translate3d(0,0,0) scale(1); opacity:1;}
+`,`
+0% {transform: translate3d(0,0,-1px) scale(1); opacity:1;}
+100% {transform: translate3d(0,${-150*a}%,-1px) scale(.6); opacity:0;}
+`];return{animation:t?`${m(r)} 0.35s cubic-bezier(.21,1.02,.73,1) forwards`:`${m(n)} 0.4s forwards cubic-bezier(.06,.71,.55,1)`}})(e.position||t||"top-center",e.visible):{opacity:0},i=n.createElement(q,{toast:e}),o=n.createElement(J,{...e.ariaProps},w(e.message,e));return n.createElement(V,{className:e.className,style:{...s,...a,...e.style}},"function"==typeof r?r({icon:i,message:o}):n.createElement(n.Fragment,null,i,o))});r=n.createElement,c.p=void 0,p=r,y=void 0,h=void 0;var G=({id:e,className:t,style:a,onHeightUpdate:r,children:s})=>{let i=n.useCallback(t=>{if(t){let a=()=>{r(e,t.getBoundingClientRect().height)};a(),new MutationObserver(a).observe(t,{subtree:!0,childList:!0,characterData:!0})}},[e,r]);return n.createElement("div",{ref:i,className:t,style:a},s)},Y=f`
+  z-index: 9999;
+  > * {
+    pointer-events: auto;
+  }
+`;e.s(["K",0,({reverseOrder:e,position:t="top-center",toastOptions:a,gutter:r,children:s,containerStyle:i,containerClassName:o})=>{let{toasts:l,handlers:c}=(e=>{let{toasts:t,pausedAt:a}=((e={})=>{let[t,a]=(0,n.useState)(x);(0,n.useEffect)(()=>(_.push(a),()=>{let e=_.indexOf(a);e>-1&&_.splice(e,1)}),[t]);let r=t.toasts.map(t=>{var a,r,n;return{...e,...e[t.type],...t,removeDelay:t.removeDelay||(null==(a=e[t.type])?void 0:a.removeDelay)||(null==e?void 0:e.removeDelay),duration:t.duration||(null==(r=e[t.type])?void 0:r.duration)||(null==e?void 0:e.duration)||I[t.type],style:{...e.style,...null==(n=e[t.type])?void 0:n.style,...t.style}}});return{...t,toasts:r}})(e);(0,n.useEffect)(()=>{if(a)return;let e=Date.now(),r=t.map(t=>{if(1/0===t.duration)return;let a=(t.duration||0)+t.pauseDuration-(e-t.createdAt);if(a<0){t.visible&&T.dismiss(t.id);return}return setTimeout(()=>T.dismiss(t.id),a)});return()=>{r.forEach(e=>e&&clearTimeout(e))}},[t,a]);let r=(0,n.useCallback)(()=>{a&&k({type:6,time:Date.now()})},[a]),s=(0,n.useCallback)((e,a)=>{let{reverseOrder:r=!1,gutter:n=8,defaultPosition:s}=a||{},i=t.filter(t=>(t.position||s)===(e.position||s)&&t.height),o=i.findIndex(t=>t.id===e.id),l=i.filter((e,t)=>t<o&&e.visible).length;return i.filter(e=>e.visible).slice(...r?[l+1]:[0,l]).reduce((e,t)=>e+(t.height||0)+n,0)},[t]);return(0,n.useEffect)(()=>{t.forEach(e=>{if(e.dismissed)((e,t=M)=>{if(E.has(e))return;let a=setTimeout(()=>{E.delete(e),k({type:4,toastId:e})},t);E.set(e,a)})(e.id,e.removeDelay);else{let t=E.get(e.id);t&&(clearTimeout(t),E.delete(e.id))}})},[t]),{toasts:t,handlers:{updateHeight:B,startPause:A,endPause:r,calculateOffset:s}}})(a);return n.createElement("div",{id:"_rht_toaster",style:{position:"fixed",zIndex:9999,top:16,left:16,right:16,bottom:16,pointerEvents:"none",...i},className:o,onMouseEnter:c.startPause,onMouseLeave:c.endPause},l.map(a=>{let i,o,l=a.position||t,d=c.calculateOffset(a,{reverseOrder:e,gutter:r,defaultPosition:t}),u=(i=l.includes("top"),o=l.includes("center")?{justifyContent:"center"}:l.includes("right")?{justifyContent:"flex-end"}:{},{left:0,right:0,display:"flex",position:"absolute",transition:v()?void 0:"all 230ms cubic-bezier(.21,1.02,.73,1)",transform:`translateY(${d*(i?1:-1)}px)`,...i?{top:0}:{bottom:0},...o});return n.createElement(G,{id:a.id,key:a.id,onHeightUpdate:c.updateHeight,className:a.visible?Y:"",style:u},"custom"===a.type?w(a.message,a):s?s(a):n.createElement(Z,{toast:a,position:l}))}))},"U",0,T,"c",0,T],250017)},291521,e=>{"use strict";let t=new(e.i(102201)).f,a=new Set,r=!1;e.s(["A",0,()=>a.size>0,"M",0,e=>a.has(e),"T",0,()=>r,"_",0,e=>(t.on("generating",e),()=>t.off("generating",e)),"w",0,e=>(t.on("staleVersionBanner",e),()=>t.off("staleVersionBanner",e)),"V",0,({chatID:e,isGenerating:r})=>{r!==a.has(e)&&(r?a.add(e):a.delete(e),t.emit("generating"))},"i",0,()=>{r||(r=!0,t.emit("staleVersionBanner"))}])},432219,e=>{"use strict";var t=e.i(577635);e.s(["f",0,()=>(0,t.t)(window.location.origin)&&!1===window.navigator.onLine])},277311,260543,506013,e=>{"use strict";var t=e.i(697331),a=e.i(273046),r=e.i(476868),n=e.i(35099),s=e.i(667788),i=e.i(577635),o=e.i(81467),l=e.i(580495),c=e.i(357287),d=e.i(392274),u=e.i(670245),f=e.i(435279),p=e.i(21069),y=e.i(997256);let h=new Set(["e2e_keyring_exists","e2e_key_changed","e2e_plaintext_refused"]),m=()=>u.f._({id:"qds0Gh"});e.s(["L",0,e=>e instanceof f.z?"wrong_password"===e.code?u.f._({id:"jkiBj0"}):"wrong_recovery_key"===e.code?u.f._({id:"P-cJF7"}):u.f._({id:"-3mF5C"}):e instanceof f.S?u.f._({id:"eEOYjV"}):e instanceof p.k&&e.userMessage?e.userMessage:e instanceof TypeError||"u">typeof navigator&&!navigator.onLine?u.f._({id:"xans5p"}):u.f._({id:"UFv3pa"}),"T",0,({strength:e,password:t,confirm:a})=>e.ok?t!==a?"mismatch":null:e.reason,"y",0,e=>{if(e?.error==="unsupported_browser")return m();if(e?.error==="not_enough_storage"){let t=(0,y.f)(e.neededBytes||0),a=(0,y.f)(Math.max(0,e.freeBytes||0));return u.f._({id:"bWNfoe",values:{neededText:t,freeText:a}})}if(e?.error==="deleted_data_allowance"){let t=(0,y.f)(e.neededBytes||0),a=(0,y.f)(e.allowanceBytes||0);return u.f._({id:"ObqEhj",values:{allowanceText:a,neededText:t}})}return e?.error==="storage_unknown"?u.f._({id:"dbWPCI"}):u.f._({id:"iogDyL"})},"i",0,m,"s",0,e=>h.has(e)],260543);var g=e.i(370106),w=e.i(277008),b=e.i(345064),v=e.i(70295),D=e.i(499184);let _=[{kind:"chat",wireType:"chat",field:"chats",updatedField:"updatedChats"},{kind:"project",wireType:"folder",field:"folders",updatedField:"updatedFolders"},{kind:"agent",wireType:"character",field:"userCharacters",updatedField:"updatedCharacters"},{kind:"skill",wireType:"plugin",field:"plugins",updatedField:"updatedPlugins"}],x={newSyncsByOldBlobID:new Map,unreadKeys:new Set},k={chat:e=>[...(0,v.U)(e).map(({path:e})=>e),...(0,v.q)(e).flatMap(({message:e,path:t})=>Array.isArray(e.pluginResponse?.data?.content)?e.pluginResponse.data.content.map((e,a)=>e?.sync?.blobID?[...t,"pluginResponse","data","content",a]:null).filter(Boolean):[])],agent:e=>(e.trainingFiles||[]).map((e,t)=>["trainingFiles",t]),project:e=>(e.settings?.files||[]).map((e,t)=>["settings","files",t]),skill:e=>e?.skill?.sync?.blobID?[["skill"]]:[]},I=(e,t)=>t.reduce((e,t)=>null==e?e:e[t],e),S=({kind:e,record:t})=>k[e](t).map(e=>({path:e,target:I(t,e)})),T=async e=>{let t=t=>a=>e({kind:t,record:a});await o.T.scanAllChats(t("chat")),await o.T.scanAllAgents(t("agent")),await o.T.scanAllProjects(t("project")),await o.T.scanAllInstalledPlugins(t("skill"))},B=({kind:e,record:t})=>"chat"===e?t.chatID||t.id:"skill"===e?t.uuid:t.id,A=({kind:e,id:t})=>`${e}:${t}`,E=({kind:e,record:t})=>A({kind:e,id:B({kind:e,record:t})}),M=e=>!!e.sync.e2e?.salt,F=e=>!!(e?.sync?.blobID&&e.sync.url)&&!M(e),C=async e=>{let t=(0,f.X)();return!!t&&!!e.replacedBlobMAC&&e.replacedBlobMAC===await (0,b.a)({accountKey:t,sync:e})},N=({kind:e,record:t})=>S({kind:e,record:t}).filter(({target:e})=>F(e)).map(({target:e})=>Number(e.sync.blobID)),O=e=>_.flatMap(({kind:t,field:a})=>(e[a]||[]).map(e=>({kind:t,field:a,record:e}))),j=({kind:e,wireRecords:t})=>t.filter(e=>(0,D.U)(e?.e2e)).map(t=>[E({kind:e,record:t}),(0,D.b)(t.e2e)]),L=e=>_.flatMap(({kind:t,updatedField:a})=>(e[a]||[]).filter(({data:e,deletedAt:t})=>e&&!t).map(({data:e})=>({kind:t,record:e}))),$=async({records:e,callback:t})=>{let[a,n]=r.default.partition(e,({kind:e})=>"chat"===e);for(let e of r.default.chunk(a,50))for(let a of(await o.T.getChatsByIDs(e.map(B))))await t({kind:"chat",record:a});if(n.length){let e=e=>a=>t({kind:e,record:a});await o.T.scanAllAgents(e("agent")),await o.T.scanAllProjects(e("project")),await o.T.scanAllInstalledPlugins(e("skill"))}},P=e=>S(e).some(({target:e})=>e?.sync?.replacedBlobMAC),z=async({uploadsToCheck:e,outdatedKeys:t,downloads:a,undecryptable:r})=>{let n=(({outdatedKeys:e,downloads:t,undecryptable:a})=>{let r=new Set(_.flatMap(({kind:e,updatedField:a})=>(t[a]||[]).filter(({data:e})=>e).map(({data:t})=>E({kind:e,record:t})))),n=a.flatMap(({type:e,id:t})=>_.filter(({wireType:t})=>t===e).map(({kind:e})=>A({kind:e,id:t})));return new Set([...[...e].filter(e=>!r.has(e)),...n])})({outdatedKeys:t,downloads:a,undecryptable:r}),s=L(a),i=new Set([...e,...s].flatMap(N));await $({records:s.filter(P),callback:e=>N(e).forEach(e=>i.add(e))});let o=new Map,l=e=>!o.has(e),c=async e=>{for(let{target:t}of S(e)){let e=Number(t?.sync?.replacedBlobID);i.has(e)&&l(e)&&await C(t.sync)&&o.set(e,t.sync)}};if(i.size){for(let e of s)await c(e);await $({records:s.filter(e=>N(e).some(l)),callback:c})}return e.some(e=>N(e).some(l))&&await T(c),{newSyncsByOldBlobID:o,unreadKeys:n}};e.s(["Y",0,x,"c",0,({kind:e,record:t,replacements:a})=>{let{newSyncsByOldBlobID:n,unreadKeys:s}=a;if(!(n.size>0&&!s.has(E({kind:e,record:t}))&&N({kind:e,record:t}).some(e=>n.has(e))))return t;let i=r.default.cloneDeep(t);return S({kind:e,record:i}).filter(({target:e})=>F(e)).forEach(({target:e})=>{e.sync=n.get(Number(e.sync.blobID))??e.sync}),i.syncedAt=null,i},"S",0,z,"T",0,T,"x",0,B,"W",0,C,"M",0,F,"F",0,M,"o",0,L,"z",0,e=>_.flatMap(({kind:t,updatedField:a})=>j({kind:t,wireRecords:(e[a]||[]).map(({data:e})=>e)})),"U",0,S,"_",0,e=>e.flatMap(e=>S(e).map(({target:e})=>Number(e?.sync?.replacedBlobID)).filter(Boolean)),"X",0,(e={})=>Object.keys(e).filter(t=>null===e[t]),"$",0,O,"d",0,e=>_.flatMap(({kind:t,field:a})=>j({kind:t,wireRecords:[...e[a]||[],...("chat"===t&&e.chatPatches||[]).map(e=>e.chat)]})),"r",0,e=>O(e).filter(e=>N(e).length>0||(({record:e})=>e.syncMetadata?.deletedSyncedBlobIDs?.length>0)(e)),"V",0,({kind:e,downloadedRecords:t,savedRecords:a,outdatedKeys:r})=>{if(!r.size)return t||[];let n=new Set(a.filter(e=>null==e.syncedAt).map(t=>E({kind:e,record:t})).filter(e=>r.has(e)));return(t||[]).filter(({data:t,deletedAt:a})=>a||!n.has(E({kind:e,record:t})))},"n",0,({unresolvedKeysByReplacedBlobID:e,seenReplacedBlobIDs:t,uploadsToCheck:a,outdatedKeys:r,replacements:n})=>{t.forEach(t=>e.set(t,new Set)),(({uploadsToCheck:e,outdatedKeys:t,replacements:a})=>e.map(e=>({entry:e,recordKey:E(e)})).filter(({recordKey:e})=>t.has(e)&&!a.unreadKeys.has(e)).flatMap(({entry:e,recordKey:t})=>N(e).filter(e=>!a.newSyncsByOldBlobID.has(e)).map(e=>({blobID:e,recordKey:t}))))({uploadsToCheck:a,outdatedKeys:r,replacements:n}).forEach(({blobID:t,recordKey:a})=>e.get(t)?.add(a))},"L",0,I,"Z",0,e=>new Set(_.flatMap(({kind:t,field:a})=>(e?.[a]||[]).map(e=>A({kind:t,id:e})))),"a",0,({uploadsToCheck:e,cloudVersions:t,unresolvedKeysByReplacedBlobID:a})=>r.default.mapValues(r.default.groupBy(e,"field"),e=>Object.fromEntries(e.map(e=>{let r,n,s;return[B(e),(r=E(e),n=N(e).some(e=>a.has(e)&&!a.get(e).has(r)),s=t.get(r),n?null:s??null)]})))],506013);let U=[c.Nj.CHAT,c.Nj.ARTIFACT],H=({type:e,id:t})=>`${e}:${t}`,K=async({type:e,ids:t,blobIDsByShare:a})=>{let n=t.filter(t=>!a.has(H({type:e,id:t})));for(let t of r.default.chunk(n,10)){let{shares:r}=await (0,p.f)({type:e,ids:t});for(let{id:t,blobIDs:n}of r)a.set(H({type:e,id:t}),(n??[]).map(Number))}},R=async({method:e="GET",type:t,body:a})=>{let r="GET"===e?`?type=${encodeURIComponent(t)}`:"",s=await fetch(`${(0,i.H)()}/api/shared-links${r}`,{method:e,headers:{"Content-Type":"application/json",Authorization:"Bearer "+n.f.get("typingmindcloud_token")},...a?{body:JSON.stringify(a)}:{}});if(!s.ok)throw Error(`Shared links request failed: HTTP ${s.status}`);return await s.json()},q=async(e=new Map)=>{let t=[];for(let a of U){let r=await R({type:a});for(let n of(await K({type:a,ids:r.map(e=>String(e.id)),blobIDsByShare:e}),r)){let r=String(n.id),s=e.get(H({type:a,id:r}));s?.length&&t.push({type:a,id:r,title:n.title??null,createdAt:n.createdAt??null,blobIDs:s})}}return t},V={idle:"idle",waitingForLease:"waiting_for_lease",records:"records",files:"files",verifying:"verifying",completing:"completing",done:"done",error:"error"},J={notEnoughStorage:"not_enough_storage",storageUnknown:"storage_unknown",deletedDataAllowance:"deleted_data_allowance",syncSectionsOff:"sync_sections_off",syncFailed:"sync_failed",fileFailed:"file_failed",leaseLost:"lease_lost",notVerified:"not_verified",chatsTooLarge:"chats_too_large",unsupportedBrowser:"unsupported_browser",unknown:"unknown"},Z=new Set([J.leaseLost,J.chatsTooLarge,J.unsupportedBrowser]),G="TM_E2E_DELETED_OLD_BLOB_IDS",Y={active:!1,phase:V.idle,filesTotal:0,filesDone:0,bytesTotal:0,bytesDone:0,estimatedFilesEndAt:null,error:null,errorMessage:null,lease:null,verifyRound:0,tooLargeChatIDs:[],keptSharedBlobIDs:[]},W=Y,X=new Set,Q=null,ee=null,et=null,ea=new Set,er=new Map,en=new Map,es=new Set,ei=new s.f({concurrency:1}),eo=e=>{for(let t of(W={...W,...e},X))t()};class el extends Error{constructor(e,{message:t,details:a=null}={}){super(t||e),this.code=e,this.details=a}}let ec=e=>new Promise(t=>setTimeout(t,e)),ed=(e,t)=>(0,l.o)().setItem(e,JSON.stringify([...t])),eu=async({type:e,ids:t})=>{let a=await fetch(`${(0,i.H)()}/api/cloud/storage/delete`,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+n.f.get("typingmindcloud_token")},body:JSON.stringify({type:e,ids:t})});if(!a.ok)throw Error(`Storage delete failed: HTTP ${a.status}`)},ef=e=>T(async({kind:t,record:a})=>{for(let{path:r,target:n}of S({kind:t,record:a}))await e({owner:{kind:t,id:B({kind:t,record:a}),isSynced:null!=a.syncedAt},locator:r,target:n})}),ep=async e=>{let t=r.default.uniq(e).filter(e=>Number.isSafeInteger(e)&&e>0&&!en.has(e));for(let e of r.default.chunk(t,500)){let{files:t}=await (0,p.h)({ids:e});t.forEach(({id:e,url:t})=>en.set(e,t))}},ey=e=>{let t=String(e).split(/[?#]/)[0].split("/").pop();try{return decodeURIComponent(t)}catch{return t}},eh=({blobID:e,url:t})=>ey(en.get(Number(e)))===ey(t),em=async()=>{let e=new Map,t=new Map;return await ef(async a=>{let r=a.target?.sync;if(r&&await C(r)&&t.set(Number(r.replacedBlobID),r),!F(a.target))return;let n=Number(a.target.sync.blobID);ea.has(n)||(e.has(n)||e.set(n,[]),e.get(n).push(a))}),await ep([...e.keys()]),[...e.entries()].map(([e,a])=>{let r=en.get(e)??null,n=t.get(e)??null;return{blobID:e,refs:a.filter(e=>r?eh(e.target.sync):n),url:r,savedSync:n}}).filter(({refs:e})=>e.length).map(e=>{let{sync:t,metadata:a,name:r}=e.refs[0].target;return{...e,name:a?.name||r||null,size:Number(a?.size)||0,uploadedAt:t.at??void 0}})},eg=async({url:e,e2eSalt:t})=>{let a=await (0,d.f)(e,{e2eSalt:t,cache:"no-store"});if(!a.ok&&404!==a.status)throw new el(J.fileFailed,{message:`Download failed: HTTP ${a.status}`});return a.ok?new Uint8Array(await a.arrayBuffer()):null},ew=async e=>{let t=en.get(Number(e.replacedBlobID)),a=en.get(Number(e.blobID));if(!t||!a)return!1;try{let r=await eg({url:a,e2eSalt:e.e2e.salt}),n=r?await eg({url:t}):null;return!!n&&(0,g.p)(r,n)}catch(e){if(e instanceof w.Y||e instanceof b.r)return!1;throw e}},eb=async({skippedBlobIDs:e})=>{let t=new Set,a=new Set,n=[],s=[];for(let r of(await ef(async({owner:r,target:i})=>{if(!i?.sync?.blobID)return;n.push(i.sync);let o=Number(i.sync.replacedBlobID);o&&M(i)&&(r.isSynced?!(e.has(o)||t.has(o))&&(await C(i.sync)?t.add(o):es.has(o)||s.push(i.sync)):a.add(o))}),await ep([...t,...s.flatMap(({blobID:e,replacedBlobID:t})=>[Number(e),Number(t)])]),n)){let e=Number(r.blobID);en.has(e)&&!eh(r)||a.add(e)}for(let e of r.default.uniqBy(s,e=>JSON.stringify([e.blobID,e.replacedBlobID,e.e2e.salt]))){let r=Number(e.replacedBlobID);t.has(r)||a.has(r)||(await ew(e)&&t.add(r),es.add(r))}return[...t].filter(e=>!a.has(e))},ev=e=>{let t=[],a=[],r=0;for(let n of e){let e=n.size||2097152;(a.length>=100||a.length&&r+e>0x3200000)&&(t.push(a),a=[],r=0),a.push(n),r+=e}return a.length&&t.push(a),t},eD=({target:e,oldBlobID:t,newSync:a})=>Number(e?.sync?.blobID)===t&&(e.sync=a,!0),e_=async({ref:e,oldBlobID:t,newSync:a})=>{let{owner:n,locator:s}=e;if("chat"===n.kind){let e=!1;return await o.T.bulkUpdateChatFields({[n.id]:n=>{let i=r.default.cloneDeep(n);return(e=eD({target:I(i,s),oldBlobID:t,newSync:a}))?(i.syncedAt=null,i):n}}),e&&Q?.notifyChatUpdated?.(n.id),e}if("agent"===n.kind){let e=(await o.T.getAllAgents()).find(e=>e.id===n.id),i=r.default.cloneDeep(e),l=eD({target:i&&I(i,s),oldBlobID:t,newSync:a});return l&&(i.syncedAt=null,await o.T.bulkUpdateAgents({[n.id]:i})),l}if("project"===n.kind)return await Q.updateProject(n.id,e=>{let n=r.default.cloneDeep(e);return eD({target:I(n,s),oldBlobID:t,newSync:a})?(n.syncedAt=null,n.updatedAt=new Date,n):null});if("skill"===n.kind){let e=(await o.T.getAllInstalledPlugins()).find(e=>e.uuid===n.id),s=r.default.cloneDeep(e?.skill),i=eD({target:s,oldBlobID:t,newSync:a});return i&&await o.T.bulkUpdateInstalledPlugins({[n.id]:{skill:s,syncedAt:null}}),i}return!1},ex=async({file:e,newSync:t,isAlreadyUsed:a=!1,leaseKeeper:r})=>{let n=a;for(let a of e.refs){try{r.assertHeld()}catch(e){throw n||await eu({type:c.q9.BLOB,ids:[t.blobID]}).catch(e=>{console.error("Failed to delete an unused converted copy",e)}),e}let s=await e_({ref:a,oldBlobID:e.blobID,newSync:t});n=n||s}n||await eu({type:c.q9.BLOB,ids:[t.blobID]})},ek=async({file:e,leaseKeeper:t})=>{if(t.assertHeld(),e.savedSync?await eg({url:e.savedSync.url,e2eSalt:e.savedSync.e2e.salt}):null)return void await ei.add(()=>ex({file:e,newSync:e.savedSync,isAlreadyUsed:!0,leaseKeeper:t}));if(!e.url)return void ea.add(e.blobID);let a=await (0,d.f)(e.url),r=404===a.status?await a.json().catch(()=>null):null;if(r?.code==="blob_not_found")return void ea.add(e.blobID);if(!a.ok)throw new el(J.fileFailed,{message:`Download failed: HTTP ${a.status}`});let n=await a.blob(),s=new File([n],e.name||`file_${e.blobID}`,{type:n.type||"application/octet-stream"});t.assertHeld();let i=await (0,c.mC)({file:s});if(i.errorMessage)throw new el(J.fileFailed,{message:`Upload failed: ${i.error||"unknown"}`});let o={at:new Date,blobID:i.blobID,url:i.blobURL,...i.e2e?{e2e:i.e2e}:{},replacedBlobID:e.blobID};o.replacedBlobMAC=await (0,b.a)({accountKey:(0,f.X)(),sync:o}),await ei.add(()=>ex({file:e,newSync:o,leaseKeeper:t}))},eI=async({batch:e,leaseKeeper:t,onFileDone:a})=>{let n=[...e],s=[],i=async()=>{for(;n.length&&!s.length;){let e=n.shift();try{await ek({file:e,leaseKeeper:t}),a(e)}catch(e){s.push(e)}}};if(await Promise.all(r.default.times(6,i)),s.length)throw s[0]},eS=async()=>new Set((await q(er)).flatMap(e=>e.blobIDs)),eT=async({keptBlobIDs:e,leaseKeeper:t})=>{let a=new Set((0,c.ry)((0,l.o)().getItem(G))||[]),n=await eb({skippedBlobIDs:new Set([...e,...a])});if(!n.length)return;let s=await eS(),i=n.filter(e=>!s.has(e));for(let e of r.default.chunk(i,100))t.assertHeld(),await eu({type:c.q9.BLOB,ids:e}),e.forEach(e=>a.add(e)),ed(G,a)},eB=()=>{if(!Q)throw new el(J.syncFailed,{details:{syncFailure:{reason:"sync_not_ready"}}});return Q},eA=async e=>{let t=await eB().runE2ESync(e);if(!t?.ok)throw new el(J.syncFailed,{message:t?.errorMessage,details:{isFullSync:e.resync,syncFailure:t?.failure??null}});return t},eE=e=>e.chatIDs.length>0||e.items.length>0||e.settingKeys.length>0,eM=e=>{let t=r.default.intersection(e.tooLargeChatIDs,e.readable.chatIDs);if(t.length)throw eo({tooLargeChatIDs:t}),new el(J.chatsTooLarge)},eF=async({keptBlobIDs:e,leaseKeeper:t,exampleFolderKeyID:a})=>{let n=await em();if(!n.length)return;eo({phase:V.files,filesTotal:W.filesDone+n.length,bytesTotal:W.bytesDone+r.default.sumBy(n,"size"),estimatedFilesEndAt:null});let s=Date.now(),i=W.bytesDone,o=e=>{let t=W.bytesDone+e.size;eo({filesDone:W.filesDone+1,bytesDone:t,estimatedFilesEndAt:(({startedAt:e,convertedBytes:t,remainingBytes:a})=>{let r=Date.now()-e;return r<5e3||t<=0?null:Date.now()+r/t*a})({startedAt:s,convertedBytes:t-i,remainingBytes:W.bytesTotal-t})})};for(let r of ev(n))await eI({batch:r,leaseKeeper:t,onFileDone:o}),t.assertHeld(),await eA({resync:!1,exampleFolderKeyID:a}),await eT({keptBlobIDs:e,leaseKeeper:t})},eC=async({leaseKeeper:e})=>{for(eo({phase:V.completing});;){e.assertHeld();try{return await (0,f.F)()}catch(e){if((0,f.v)(e,"e2e_cleanup_pending")){await ec(15e3);continue}throw e}}},eN=async()=>{let e=eB();eo({...Y,active:!0,phase:V.waitingForLease});let t=Date.now();try{await (0,f.J)()}catch(e){if((0,f.v)(e,"e2e_lease_held")){eo({lease:e.details?.lease??null}),eO();return}if((0,f.v)(e,"e2e_wrong_state")){await (0,f.T)(),eo({active:!1,phase:V.idle});return}throw e}let a=(({takenAt:e})=>{let t=!1,a=e+6e5-6e4,r=setInterval(async()=>{let e=Date.now();try{await (0,f.J)(),a=e+6e5-6e4}catch(e){e?.status&&e.status<500&&(t=!0)}},18e4);return{assertHeld:()=>{if(t||Date.now()>=a)throw new el(J.leaseLost)},stop:()=>clearInterval(r)}})({takenAt:t});ea=new Set,er=new Map,en=new Map,es=new Set;try{let t=await eS();eo({phase:V.records,lease:null,keptSharedBlobIDs:[...t]});let n=await eA({resync:!0,includeLegacyKeys:!0,stampAllSettings:!0});eM(n),await eF({keptBlobIDs:t,leaseKeeper:a,exampleFolderKeyID:n.exampleFolderKeyID}),eo({phase:V.verifying});let s=!1,i=[];for(let r=0;r<3;r++){if(a.assertHeld(),eo({verifyRound:r+1}),n=await eA({resync:!0}),eM(n),i=await em(),!eE(n.readable)&&!i.length){s=!0;break}await e.markForUpload(n.readable),await eF({keptBlobIDs:t,leaseKeeper:a,exampleFolderKeyID:n.exampleFolderKeyID})}if(!s)throw new el(J.notVerified,{details:{phase:V.verifying,readableChats:n.readable.chatIDs.length,readableItems:r.default.countBy(n.readable.items,"type"),readableSettings:n.readable.settingKeys.length,readableSettingNames:n.readableSettingNames,remainingFiles:i.length,serverSkippedChats:n.serverSkippedChats}});await eT({keptBlobIDs:t,leaseKeeper:a}),await eC({leaseKeeper:a}),(0,l.o)().removeItem(G),eo({active:!1,phase:V.done})}finally{a.stop()}},eO=()=>{clearTimeout(et),et=setTimeout(async()=>{await (0,f.T)(),eK()},6e4)},ej=()=>!!navigator.locks?.request,eL=async()=>{if(!ej()){let e=new el(J.unsupportedBrowser);throw e.userMessage=m(),e}return navigator.locks.request("tm-e2e-migration",{ifAvailable:!0},async e=>{e?await eN():eO()})},e$=()=>ee||(ee=eL().catch(async e=>{console.error("Encryption migration stopped",e);let r={active:!1,phase:V.error,error:e instanceof el?e.code:e?.error||J.unknown,errorMessage:e?.userMessage||null},n=W;if(eo(r),Z.has(r.error)||(({error:e,code:r,stoppedAt:n})=>{t.h(t=>{t.setTag("e2e_migration_error",r),t.setContext("e2e_migration",{phase:n.phase,verifyRound:n.verifyRound,...e instanceof el?e.details:{}}),t.addEventProcessor(e=>({...e,breadcrumbs:[]})),a.y(e)})})({error:e,code:r.error,stoppedAt:n}),e?.code!==J.leaseLost)try{await (0,f.r)()}catch(e){console.error("Failed to release the migration lease",e)}}).finally(()=>{ee=null})),eP=e=>{let t=new Date(e.uploadedAt).getTime();return!Number.isFinite(t)||Date.now()-t<26784e5},ez=e=>{let{totalUsageBytes:t,limitUsageBytes:a,recentUploadsPendingDeletionBytes:r}=e||{},n=Number(a),s=Number(r);return{isKnown:Number.isFinite(n)&&n>0&&Number.isFinite(s),limitBytes:n,pendingDeletionBytes:s,usedBytes:Number(t)||0}},eU=async()=>{let e=ez(Q?.getStorageStats());if(e.isKnown||!Q)return e;let t=await Q.runE2ESync({resync:!1});return ez(t?.storage)},eH=async({sectionsToEnable:e=[]}={})=>{if(!ej())return{ok:!1,error:J.unsupportedBrowser};let t=(Q?.getDisabledSyncSections()??[]).filter(t=>!e.includes(t));if(t.length)return{ok:!1,error:J.syncSectionsOff,disabledSections:t};let a=await em(),n=Math.max(0,...ev(a).map(e=>r.default.sumBy(e,"size"))),{isKnown:s,limitBytes:i,pendingDeletionBytes:o,usedBytes:l}=await eU();if(!s)return{ok:!1,error:J.storageUnknown};let c=new Set((await q()).flatMap(e=>e.blobIDs)),[d,u]=r.default.partition(a,e=>c.has(e.blobID)),f=r.default.sumBy(d,"size")+n,p=i-l;if(p<f)return{ok:!1,error:J.notEnoughStorage,neededBytes:f,freeBytes:p};let y=3*i,h=r.default.sumBy(u.filter(eP),"size");return o+h>y?{ok:!1,error:J.deletedDataAllowance,neededBytes:o+h,allowanceBytes:y}:{ok:!0}},eK=()=>{let{keyringState:e,status:t}=(0,f.y)();return"unlocked"!==t||e!==f.b.migrating||ee?null:e$()};e.s(["n",0,J,"$",0,V,"F",0,eH,"z",0,e=>eu({type:c.q9.BLOB,ids:e}),"e",0,({estimatedFilesEndAt:e})=>{if(null===e)return null;let t=e-Date.now();return t<-6e4?null:Math.max(t,0)},"G",0,()=>W,"f",0,({phase:e,filesDone:t,filesTotal:a})=>e===V.files&&t<a,"A",0,e=>(Q=e,()=>{Q===e&&(Q=null)}),"d",0,eK,"r",0,()=>e$(),"D",0,e=>(X.add(e),()=>X.delete(e))],277311)},997256,e=>{"use strict";var t=e.i(670245),a=e.i(357287);let r=["byte","kilobyte","megabyte","gigabyte","terabyte"];e.s(["f",0,function(e,n=2){let s=t.f.locale||"en";if("en"===s)return(0,a.f5)(e,n);let i=e>=1?Math.min(Math.floor(Math.log(e)/Math.log(1e3)),r.length-1):0;return new Intl.NumberFormat([s,"en"],{style:"unit",unit:r[i],unitDisplay:"short",maximumFractionDigits:Math.max(n,0)}).format(e/1e3**i)}])}]);

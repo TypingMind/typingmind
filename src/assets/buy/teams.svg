@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tm1" x1="6" y1="8" x2="58" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#60a5fa"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+    <linearGradient id="tm2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="tmp" x1="24" y1="18" x2="54" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <filter id="tmg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <rect x="6" y="9" width="52" height="46" rx="9" fill="url(#tm1)"/>
+  <rect x="6" y="9" width="52" height="18" rx="9" fill="url(#tm2)"/>
+  <rect x="6" y="9" width="52" height="46" rx="9" fill="#fff" filter="url(#tmg)" opacity=".35"/>
+  <circle cx="13" cy="15.5" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="18" cy="15.5" r="1.6" fill="#fff" fill-opacity=".6"/><circle cx="23" cy="15.5" r="1.6" fill="#fff" fill-opacity=".4"/>
+  <path d="M12 26h8M12 31h6M12 36h7" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="25" y="21" width="28" height="29" rx="5" fill="url(#tmp)"/>
+  <g stroke="#eff6ff" stroke-width="1.6">
+    <circle cx="32" cy="30" r="4.2" fill="#3b82f6"/>
+    <circle cx="38.5" cy="30" r="4.2" fill="#60a5fa"/>
+    <circle cx="45" cy="30" r="4.2" fill="#818cf8"/>
+  </g>
+  <g fill="#fff" fill-opacity=".9">
+    <circle cx="32" cy="28.8" r="1.4"/><path d="M29.4 32.6a2.6 2.1 0 0 1 5.2 0z"/>
+    <circle cx="38.5" cy="28.8" r="1.4"/><path d="M35.9 32.6a2.6 2.1 0 0 1 5.2 0z"/>
+    <circle cx="45" cy="28.8" r="1.4"/><path d="M42.4 32.6a2.6 2.1 0 0 1 5.2 0z"/>
+  </g>
+  <path d="M30 39h14M30 44h9" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

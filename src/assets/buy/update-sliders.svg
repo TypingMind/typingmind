@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="a" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#99f6e4"/><stop offset=".55" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="b" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#ccfbf1"/></linearGradient>
+    <filter id="g" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <g id="s">
+    <rect x="6" y="8" width="52" height="48" rx="12" fill="url(#a)"/>
+    <path d="M16 22h32M16 32h32M16 42h32" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="38" cy="22" r="5" fill="url(#b)"/>
+    <circle cx="24" cy="32" r="5" fill="url(#b)"/>
+    <circle cx="42" cy="42" r="5" fill="url(#b)"/>
+  </g>
+  <use xlink:href="#s" filter="url(#g)"/>
+</svg>
